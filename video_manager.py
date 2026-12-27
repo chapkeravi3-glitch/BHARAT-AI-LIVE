@@ -33,8 +33,8 @@ class VideoManager:
             print("Video created:", output_file)
             return True
 
-        except subprocess.CalledProcessError:
-            print("Video creation failed")
+        except subprocess.CalledProcessError as error:
+            print("Video creation failed:", error)
             return False
 
 
