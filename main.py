@@ -1,30 +1,51 @@
-from datetime import datetime
+from director import AIDirector
+from researcher import AIResearcher
+from presenter import AIPresenter
+from moderator import AIModerator
+from voice import AIVoice
 
-PROJECT_NAME = "BHARAT AI LIVE"
-VERSION = "0.1"
+import asyncio
 
-def show_dashboard():
-    print("=" * 40)
-    print(PROJECT_NAME)
-    print("Universal AI Broadcasting Agent")
-    print("=" * 40)
 
-    print("Version:", VERSION)
-    print("System Time:", datetime.now())
-    print("\nAvailable Modules:")
+class BharatAILive:
 
-    modules = [
-        "AI Director",
-        "AI Researcher",
-        "AI Presenter",
-        "AI Video Manager",
-        "AI Moderator"
-    ]
+    def __init__(self):
+        self.director = AIDirector()
+        self.researcher = AIResearcher()
+        self.presenter = AIPresenter()
+        self.moderator = AIModerator()
+        self.voice = AIVoice()
 
-    for module in modules:
-        print("[WAITING]", module)
+    async def start(self, topic):
 
-    print("\nBHARAT AI LIVE system initialized!")
+        print("BHARAT AI LIVE STARTING")
+
+        self.director.create_show(
+            topic, 120, "Hindi"
+        )
+
+        research = self.researcher.research(topic)
+
+        if not research:
+            print("Research unavailable. Stopping.")
+            return
+
+        script = self.presenter.create_script(
+            topic, research
+        )
+
+        print("\nAI PRESENTER SCRIPT:")
+        print(script)
+
+        await self.voice.speak(script)
+
+        print("\nBHARAT AI LIVE CONTENT READY")
+
 
 if __name__ == "__main__":
-    show_dashboard()
+
+    ai = BharatAILive()
+
+    asyncio.run(
+        ai.start("अंतरिक्ष की रहस्यमयी दुनिया")
+    )
