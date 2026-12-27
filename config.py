@@ -1,0 +1,23 @@
+PROJECT_NAME = "BHARAT AI LIVE"
+
+VERSION = "0.1"
+
+LANGUAGE = "Hindi"
+
+DEFAULT_DURATION = 120
+
+DEFAULT_TOPIC = "Space Exploration"
+
+VIDEO_QUALITY = "720p"
+
+STREAM_PLATFORM = "YouTube"
+
+AI_MODEL = "ollama"
+
+AUTO_RESEARCH = True
+
+AUTO_VOICE = True
+
+AUTO_MODERATOR = True
+
+AUTO_STREAM = False
