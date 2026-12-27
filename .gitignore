@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+*.mp3
+*.mp4
+*.wav
+*.log
+
+temp/
+output/
+cache/
